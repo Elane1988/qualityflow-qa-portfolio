@@ -12,8 +12,8 @@ de loja virtual.
 
 | # | Etapa do ciclo de QA | Status |
 |---|---|---|
-| 1 | Análise e entendimento de requisitos | ⏳ |
-| 2 | Identificação de regras de negócio | ⏳ |
+| 1 | Análise e entendimento de requisitos | 🔄 |
+| 2 | Identificação de regras de negócio | 🔄 |
 | 3 | Épicos e histórias de usuário | ⏳ |
 | 4 | Refinamento de histórias | ⏳ |
 | 5 | Critérios de aceite | ⏳ |
