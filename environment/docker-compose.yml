@@ -49,8 +49,9 @@ services:
     ports:
       - "${MAILPIT_PORT}:8025"
 
-  # Ferramenta de linha de comando do WordPress, usada só para configurar a loja.
-  # Executada sob demanda: docker compose run --rm wpcli
+  # Ferramenta de linha de comando do WordPress, usada para configurar a loja e a massa.
+  # Configuração: docker compose run --rm wpcli
+  # Massa de testes: docker compose run --rm --entrypoint sh wpcli /scripts/test-data.sh
   wpcli:
     image: wordpress:cli-3.0.1-php8.3
     profiles: ["setup"]
@@ -66,9 +67,13 @@ services:
       WP_ADMIN_USER: ${WP_ADMIN_USER}
       WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
       WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
+      TEST_CUSTOMER_PASSWORD: ${TEST_CUSTOMER_PASSWORD}
+      WC_API_CONSUMER_KEY: ${WC_API_CONSUMER_KEY}
+      WC_API_CONSUMER_SECRET: ${WC_API_CONSUMER_SECRET}
     volumes:
       - wp_data:/var/www/html
       - ./setup.sh:/scripts/setup.sh:ro
+      - ./test-data.sh:/scripts/test-data.sh:ro
     entrypoint: ["sh", "/scripts/setup.sh"]
 
 volumes:

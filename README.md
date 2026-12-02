@@ -32,7 +32,7 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 | 5 | Critérios de aceite | ✅ 20 critérios em Gherkin |
 | 6 | Plano de testes | ✅ [Plano](docs/test-plan/01-plano-de-testes-v1-conta-do-cliente.md) |
 | 7 | Cenários e casos de teste | ✅ [20 cenários e 23 casos](docs/test-cases/EP-01-conta-do-cliente.md) |
-| 8 | Massa de testes | ⏳ |
+| 8 | Massa de testes | ✅ [Massa e script de preparação](docs/test-cases/massa-de-testes-v1.md) |
 | 9 | Execução de testes manuais | ⏳ |
 | 10 | Registro de evidências | ⏳ |
 | 11 | Documentação de defeitos | ⏳ |

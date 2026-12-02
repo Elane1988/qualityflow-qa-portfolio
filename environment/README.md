@@ -21,6 +21,18 @@ O último comando instala o WordPress, o WooCommerce, o tema Storefront, configu
 para o Brasil (R$), importa os produtos de exemplo oficiais e aplica as decisões do PO.
 Pode ser repetido sem duplicar dados.
 
+## Preparar a massa de testes
+
+Antes de cada execução de testes (manual ou automatizada):
+
+```powershell
+docker compose run --rm --entrypoint sh wpcli /scripts/test-data.sh
+```
+
+Recria o cliente fixo, apaga clientes de execuções anteriores, cria a chave da API REST
+e esvazia o Mailpit. Detalhes em
+[`docs/test-cases/massa-de-testes-v1.md`](../docs/test-cases/massa-de-testes-v1.md).
+
 ## Versões fixadas
 
 Para que os testes deem sempre o mesmo resultado, todas as versões são fixas:
