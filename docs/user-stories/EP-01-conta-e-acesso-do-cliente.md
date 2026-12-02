@@ -407,9 +407,9 @@ E nenhum dado do pedido é exibido
 
 | Campo | Valor |
 |---|---|
-| Status | Rascunho |
+| Status | Pronta para desenvolvimento |
 | Prioridade | Alta |
-| Jira | a criar |
+| Jira | [QF-19](https://lane123nibi.atlassian.net/browse/QF-19) |
 | Regras | RN-006, RN-020, RN-021 |
 | Pendências | — |
 
