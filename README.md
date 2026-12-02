@@ -23,15 +23,15 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 
 ## Ciclo de QA demonstrado
 
-| # | Etapa | Status |
+| # | Etapa | Status (V1) |
 |---|---|---|
-| 1 | Análise e entendimento de requisitos | ⏳ |
-| 2 | Identificação de regras de negócio | ⏳ |
-| 3 | Épicos e histórias de usuário | ⏳ |
-| 4 | Refinamento de histórias | ⏳ |
-| 5 | Critérios de aceite | ⏳ |
-| 6 | Plano de testes | ⏳ |
-| 7 | Cenários e casos de teste | ⏳ |
+| 1 | Análise e entendimento de requisitos | ✅ [Requisitos](docs/business-requirements/01-v1-conta-do-cliente.md) |
+| 2 | Identificação de regras de negócio | ✅ 16 regras aprovadas |
+| 3 | Épicos e histórias de usuário | ✅ [EP-01](docs/user-stories/EP-01-conta-do-cliente.md) · Jira QF-20 a QF-24 |
+| 4 | Refinamento de histórias | ✅ 12 pendências decididas pelo PO |
+| 5 | Critérios de aceite | ✅ 20 critérios em Gherkin |
+| 6 | Plano de testes | ✅ [Plano](docs/test-plan/01-plano-de-testes-v1-conta-do-cliente.md) |
+| 7 | Cenários e casos de teste | ✅ [20 cenários e 23 casos](docs/test-cases/EP-01-conta-do-cliente.md) |
 | 8 | Massa de testes | ⏳ |
 | 9 | Execução de testes manuais | ⏳ |
 | 10 | Registro de evidências | ⏳ |
