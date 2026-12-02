@@ -30,4 +30,4 @@ Thumbs.db
 # Segredos e configurações locais
 .env
 *.env.local
-.claude/settings.local.json
+**/settings.local.json

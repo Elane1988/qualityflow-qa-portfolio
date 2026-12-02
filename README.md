@@ -20,7 +20,6 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 - 🤖 **Automação** de API (REST Assured) e Web (Playwright for Java), executada no
   **GitHub Actions**.
 - 📊 **Relatórios e indicadores** de qualidade por versão.
-- 🧠 **Claude Code como assistente de QA**, com Skills próprias para cada etapa.
 
 ## Ciclo de QA demonstrado
 
@@ -71,7 +70,6 @@ Cada versão passa pelas 17 etapas em um escopo pequeno, e a próxima amplia a c
 | WooCommerce + WordPress + MySQL | Sistema em teste |
 | Docker | Ambiente local reproduzível |
 | Jira | Gestão de histórias, tarefas e bugs |
-| Claude Code | Assistente de QA e desenvolvimento |
 | Git / GitHub | Versionamento e repositório |
 | Java + Maven | Linguagem e build da automação |
 | JUnit 5 | Execução dos testes |
@@ -86,8 +84,6 @@ Cada versão passa pelas 17 etapas em um escopo pequeno, e a próxima amplia a c
 ```
 qualityflow-qa-portfolio/
 ├── README.md
-├── CLAUDE.md                 # Regras de trabalho para o Claude Code
-├── .claude/skills/           # Skills de QA (uma por etapa do ciclo)
 ├── environment/              # Ambiente Docker da loja (ver environment/README.md)
 └── docs/
     ├── business-requirements/
@@ -98,9 +94,3 @@ qualityflow-qa-portfolio/
     ├── bug-reports/
     └── test-reports/
 ```
-
-## Uso do Claude Code
-
-O Claude Code atua como assistente de engenharia de qualidade por meio de **Skills**
-especializadas (`/qa-discovery`, `/qa-user-story`, `/qa-test-plan`, …), cada uma
-responsável por uma etapa do ciclo. As regras do projeto estão em [CLAUDE.md](CLAUDE.md).

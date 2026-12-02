@@ -1,6 +1,6 @@
-# CLAUDE.md — QualityFlow QA Portfolio
+# Regras do projeto — QualityFlow QA Portfolio
 
-Este arquivo orienta o Claude Code ao trabalhar neste repositório.
+Este arquivo reúne a forma de trabalho e os padrões do projeto.
 
 ## Contexto
 
@@ -84,7 +84,6 @@ consulta, acompanhamento e cancelamento de pedidos, administração de produtos.
 | `docs/bug-reports/` | Relatórios de defeitos |
 | `docs/test-reports/` | Relatórios e indicadores de qualidade |
 | `environment/` | Ambiente Docker da loja (WordPress + WooCommerce + MySQL) |
-| `.claude/skills/` | Skills do Claude Code para cada etapa de QA |
 
 ## Stack definida
 
