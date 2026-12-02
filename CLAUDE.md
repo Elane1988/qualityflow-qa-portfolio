@@ -83,7 +83,7 @@ consulta, acompanhamento e cancelamento de pedidos, administração de produtos.
 | `docs/test-evidence/` | Evidências de execução |
 | `docs/bug-reports/` | Relatórios de defeitos |
 | `docs/test-reports/` | Relatórios e indicadores de qualidade |
-| `environment/` | Ambiente Docker da loja (a criar) |
+| `environment/` | Ambiente Docker da loja (WordPress + WooCommerce + MySQL) |
 | `.claude/skills/` | Skills do Claude Code para cada etapa de QA |
 
 ## Stack definida

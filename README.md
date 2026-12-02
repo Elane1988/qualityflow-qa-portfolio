@@ -88,7 +88,7 @@ qualityflow-qa-portfolio/
 ├── README.md
 ├── CLAUDE.md                 # Regras de trabalho para o Claude Code
 ├── .claude/skills/           # Skills de QA (uma por etapa do ciclo)
-├── environment/              # Ambiente Docker da loja (em breve)
+├── environment/              # Ambiente Docker da loja (ver environment/README.md)
 └── docs/
     ├── business-requirements/
     ├── user-stories/
