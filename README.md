@@ -33,8 +33,8 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 | 6 | Plano de testes | ✅ [Plano](docs/test-plan/01-plano-de-testes-v1-conta-do-cliente.md) |
 | 7 | Cenários e casos de teste | ✅ [20 cenários e 23 casos](docs/test-cases/EP-01-conta-do-cliente.md) |
 | 8 | Massa de testes | ✅ [Massa e script de preparação](docs/test-cases/massa-de-testes-v1.md) |
-| 9 | Execução de testes manuais | ⏳ |
-| 10 | Registro de evidências | ⏳ |
+| 9 | Execução de testes manuais | ✅ 23 casos: 18 aprovados, 5 reprovados |
+| 10 | Registro de evidências | ✅ [Execução 01](docs/test-evidence/v1-execucao-01.md) |
 | 11 | Documentação de defeitos | ⏳ |
 | 12 | Reteste e regressão | ⏳ |
 | 13 | Testes de API | ⏳ |
