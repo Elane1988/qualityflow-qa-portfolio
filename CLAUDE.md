@@ -5,37 +5,59 @@ Este arquivo orienta o Claude Code ao trabalhar neste repositório.
 ## Contexto
 
 Portfólio profissional de QA Engineering que simula o ciclo completo de qualidade
-dentro de uma empresa de tecnologia, aplicado a um produto fictício:
+dentro de uma empresa de tecnologia.
 
-**QualityFlow — Plataforma de Gestão de Pedidos de uma Loja Virtual.**
+- **QualityFlow** é uma loja virtual fictícia (a "empresa").
+- O **sistema em teste é real**: a loja roda em **WooCommerce** (WordPress), plataforma
+  de e-commerce de código aberto, executada localmente com Docker.
+- As configurações da loja (ex.: permitir compra sem conta, como a senha é criada)
+  são **decisões de negócio** do PO e viram regras documentadas.
 
-Funcionalidades do produto: cadastro de clientes, login e autenticação, consulta e
-pesquisa de produtos, carrinho de compras, finalização de pedidos, consulta,
-acompanhamento e cancelamento de pedidos, administração de produtos.
+Funcionalidades cobertas ao longo das versões: cadastro de clientes, login e
+autenticação, consulta e pesquisa de produtos, carrinho, finalização de pedidos,
+consulta, acompanhamento e cancelamento de pedidos, administração de produtos.
 
 ## Forma de trabalho (obrigatória)
 
 1. **Entregas pequenas e guiadas.** Nunca gerar tudo de uma vez. Cada entrega deve ser
    pequena, explicada e validada pela autora antes de avançar.
-2. **Explicar o porquê.** Ao produzir um artefato de QA, explicar brevemente a técnica
+2. **Versões incrementais.** O portfólio evolui em versões (V1, V2…). Cada versão passa
+   pelo ciclo completo de QA em um escopo pequeno. O roteiro está no README.
+3. **Explicar o porquê.** Ao produzir um artefato de QA, explicar brevemente a técnica
    ou o raciocínio usado (ex.: partição de equivalência, valor limite, BDD).
-3. **Parar em decisões importantes.** Escolhas de escopo, regras de negócio, priorização
-   e arquitetura de automação devem ser apresentadas como proposta e aguardar validação.
+4. **Parar em decisões importantes.** Escopo, regras de negócio, priorização e
+   arquitetura de automação são apresentados como proposta e aguardam validação.
 
-## Regras de negócio
+## Regras de negócio de um sistema existente
 
-- **Não inventar regras como se estivessem aprovadas.** Toda regra criada é fictícia e
-  deve ter um status explícito: `Proposta`, `Em refinamento` ou `Aprovada`.
-- Quando faltar informação, registrar como **pendência de refinamento** e propor
-  perguntas objetivas para o PO / negócio.
-- Toda decisão deve ser documentada (o que foi decidido, por quem, quando e por quê).
+- Toda regra informa a **origem**:
+
+| Origem | Significado |
+|---|---|
+| Documentação WooCommerce | Comportamento descrito na documentação oficial |
+| Configuração da loja | Definida por uma opção do WooCommerce escolhida pelo PO |
+| Comportamento observado | Visto no sistema durante a exploração, sem documentação clara |
+| Decisão do PO | Regra de negócio da QualityFlow informada pela autora |
+
+- Status: `Proposta` → `Aprovada` (somente a autora, no papel de PO, aprova).
+- **Não inventar regras.** Quando faltar informação, registrar como **pendência de
+  refinamento** (`PEND`) com perguntas objetivas.
+- Divergência entre documentação e comportamento observado é **candidata a defeito**:
+  registrar como pendência até ser confirmada.
+- Toda decisão é documentada (o que, quem, quando e por quê).
+
+## Ética e ambiente de testes
+
+- Testar **somente no ambiente local** (Docker). Nunca executar testes contra lojas
+  WooCommerce públicas ou de terceiros.
+- Chaves da API REST do WooCommerce e senhas ficam em `.env` (fora do Git).
+  O repositório guarda apenas um `.env.example`.
 
 ## Padrões de documentação
 
-- Idioma: **português do Brasil**. Termos técnicos consagrados podem ficar em inglês
-  (ex.: *smoke test*, *pipeline*, *assert*).
+- Idioma: **português do Brasil**. Termos técnicos consagrados podem ficar em inglês.
 - Formato: Markdown, com tabelas quando ajudarem a leitura.
-- Identificadores rastreáveis:
+- Identificadores rastreáveis (numeração global e sequencial):
 
 | Artefato | Prefixo | Exemplo |
 |---|---|---|
@@ -61,13 +83,14 @@ acompanhamento e cancelamento de pedidos, administração de produtos.
 | `docs/test-evidence/` | Evidências de execução |
 | `docs/bug-reports/` | Relatórios de defeitos |
 | `docs/test-reports/` | Relatórios e indicadores de qualidade |
+| `environment/` | Ambiente Docker da loja (a criar) |
 | `.claude/skills/` | Skills do Claude Code para cada etapa de QA |
 
 ## Stack definida
 
-Java + Maven + JUnit 5 · Playwright for Java (Web) · REST Assured (API) ·
-Postman/Insomnia (exploratório) · SQL (validação de dados) · GitHub Actions (CI) ·
-Jira (gestão) · Git/GitHub (versionamento).
+WooCommerce + WordPress + MySQL (sistema em teste, via Docker) · Java + Maven + JUnit 5 ·
+Playwright for Java (Web) · REST Assured (API) · Postman/Insomnia (exploratório) ·
+SQL (validação de dados no MySQL) · GitHub Actions (CI) · Jira (gestão) · Git/GitHub.
 
 - **Jira:** projeto `QF` (QualityFlow), site `lane123nibi.atlassian.net`, acessado pelo
   conector da Atlassian. Tipos de item: Epic, História, Tarefa, Erro (bug), Subtask.
