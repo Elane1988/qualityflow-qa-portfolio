@@ -10,6 +10,10 @@
 # Opções ainda não decididas ficam com o padrão do WooCommerce.
 set -e
 export WP_CLI_CACHE_DIR=/tmp/wp-cli-cache
+
+# Versões fixadas (PEND-012): o resultado dos testes não pode mudar sozinho
+WOOCOMMERCE_VERSION=11.3.1
+STOREFRONT_VERSION=4.6.2
 cd /var/www/html
 
 echo ">> Aguardando os arquivos do WordPress e o banco de dados..."
@@ -41,11 +45,11 @@ echo ">> Links permanentes (necessários para a API REST em /wp-json)"
 wp rewrite structure '/%postname%/' --hard
 
 echo ">> WooCommerce"
-wp plugin install woocommerce --activate
+wp plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --activate
 wp language plugin install woocommerce pt_BR || true
 
 echo ">> Tema Storefront (tema oficial do WooCommerce)"
-wp theme install storefront --activate
+wp theme install storefront --version="$STOREFRONT_VERSION" --activate
 wp language theme install storefront pt_BR || true
 
 echo ">> Dados da loja: Brasil, real (R\$)"

@@ -21,6 +21,21 @@ O último comando instala o WordPress, o WooCommerce, o tema Storefront, configu
 para o Brasil (R$), importa os produtos de exemplo oficiais e aplica as decisões do PO.
 Pode ser repetido sem duplicar dados.
 
+## Versões fixadas
+
+Para que os testes deem sempre o mesmo resultado, todas as versões são fixas:
+
+| Componente | Versão | Onde é definida |
+|---|---|---|
+| WordPress (PHP 8.3) | 7.1.5 | `docker-compose.yml` |
+| WooCommerce | 11.3.1 | `setup.sh` |
+| Tema Storefront | 4.6.2 | `setup.sh` |
+| MySQL | 8.4.13 | `docker-compose.yml` |
+| WP-CLI | 3.0.1 | `docker-compose.yml` |
+| Mailpit | 1.34.1 | `docker-compose.yml` |
+
+Atualizar uma versão é uma mudança planejada: altera os arquivos acima e roda a regressão.
+
 ## Endereços
 
 | O quê | Endereço |

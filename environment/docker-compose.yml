@@ -1,11 +1,12 @@
 # Ambiente local da loja QualityFlow (WooCommerce)
 # Uso: veja environment/README.md
+# Versões fixadas para resultados reproduzíveis (PEND-012, plano de testes da V1).
 
 name: qualityflow
 
 services:
   db:
-    image: mysql:8.4
+    image: mysql:8.4.13
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${DB_NAME}
@@ -23,7 +24,7 @@ services:
       retries: 20
 
   wordpress:
-    image: wordpress:php8.3-apache
+    image: wordpress:7.1.5-php8.3-apache
     restart: unless-stopped
     depends_on:
       db:
@@ -51,7 +52,7 @@ services:
   # Ferramenta de linha de comando do WordPress, usada só para configurar a loja.
   # Executada sob demanda: docker compose run --rm wpcli
   wpcli:
-    image: wordpress:cli-php8.3
+    image: wordpress:cli-3.0.1-php8.3
     profiles: ["setup"]
     user: "33:33"                   # mesmo usuário do Apache (www-data)
     depends_on:
