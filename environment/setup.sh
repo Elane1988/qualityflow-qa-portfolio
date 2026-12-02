@@ -3,9 +3,11 @@
 # Executado pelo serviço wpcli: docker compose run --rm wpcli
 # Pode ser executado mais de uma vez sem duplicar dados.
 #
-# Só configura o que é infraestrutura (idioma, moeda, país, tema, produtos de exemplo).
-# Opções que são regras de negócio (contas, checkout como visitante etc.) ficam com o
-# padrão do WooCommerce até serem decididas no refinamento.
+# Duas partes:
+#  1. Infraestrutura (idioma, moeda, país, tema, produtos de exemplo).
+#  2. Decisões do PO: opções que são regras de negócio, aprovadas no refinamento e
+#     documentadas em docs/business-requirements/. Cada linha cita a RN de origem.
+# Opções ainda não decididas ficam com o padrão do WooCommerce.
 set -e
 export WP_CLI_CACHE_DIR=/tmp/wp-cli-cache
 cd /var/www/html
@@ -70,8 +72,26 @@ else
   echo "   já existem $PRODUCTS produtos; importação ignorada"
 fi
 
+echo ">> Decisões do PO — V1 Conta do cliente (docs/business-requirements/01-v1-conta-do-cliente.md)"
+# RN-011: o visitante pode criar conta na página "Minha conta"
+wp option update woocommerce_enable_myaccount_registration "yes"
+# RN-013: o cliente escolhe o nome de usuário
+wp option update woocommerce_registration_generate_username "no"
+# RN-014: o cliente digita a própria senha
+wp option update woocommerce_registration_generate_password "no"
+# RN-015: política de privacidade publicada e aviso no cadastro
+PRIVACY_ID=$(wp option get wp_page_for_privacy_policy)
+wp post update "$PRIVACY_ID" --post_title="Política de privacidade" --post_status=publish
+wp option update woocommerce_registration_privacy_policy_text   "Seus dados pessoais serão usados para melhorar sua experiência neste site, gerenciar o acesso à sua conta e para outros fins descritos em nossa [privacy_policy]."
+# RN-016: títulos das páginas da loja em português (os endereços não mudam)
+wp post update "$(wp option get woocommerce_shop_page_id)" --post_title="Loja"
+wp post update "$(wp option get woocommerce_cart_page_id)" --post_title="Carrinho"
+wp post update "$(wp option get woocommerce_checkout_page_id)" --post_title="Finalizar compra"
+wp post update "$(wp option get woocommerce_myaccount_page_id)" --post_title="Minha conta"
+
 echo ">> Versões instaladas"
 echo "   WordPress:   $(wp core version)"
 echo "   WooCommerce: $(wp plugin get woocommerce --field=version)"
 echo "   Storefront:  $(wp theme get storefront --field=version)"
 echo ">> Loja pronta em $WP_URL"
+echo ">> E-mails de teste (Mailpit) em http://localhost:8025"

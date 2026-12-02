@@ -37,6 +37,16 @@ services:
       - "${WP_PORT}:80"
     volumes:
       - wp_data:/var/www/html
+      # Envia os e-mails do WordPress para o Mailpit (SMTP local)
+      - ./mu-plugins/qualityflow-mailpit.php:/var/www/html/wp-content/mu-plugins/qualityflow-mailpit.php:ro
+
+  # Caixa de e-mail falsa: recebe tudo o que a loja envia (cadastro, recuperação de senha).
+  # Interface web e API em http://localhost:${MAILPIT_PORT}
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_PORT}:8025"
 
   # Ferramenta de linha de comando do WordPress, usada só para configurar a loja.
   # Executada sob demanda: docker compose run --rm wpcli

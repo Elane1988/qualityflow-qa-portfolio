@@ -1,6 +1,6 @@
 # Ambiente local — Loja QualityFlow (WooCommerce)
 
-Ambiente Docker com **WordPress + WooCommerce + MySQL**, usado como sistema em teste
+Ambiente Docker com **WordPress + WooCommerce + MySQL + Mailpit**, usado como sistema em teste
 do portfólio. Os testes rodam **somente** neste ambiente local.
 
 ## Pré-requisitos
@@ -18,8 +18,8 @@ docker compose run --rm wpcli
 ```
 
 O último comando instala o WordPress, o WooCommerce, o tema Storefront, configura a loja
-para o Brasil (R$) e importa os produtos de exemplo oficiais. Pode ser repetido sem
-duplicar dados.
+para o Brasil (R$), importa os produtos de exemplo oficiais e aplica as decisões do PO.
+Pode ser repetido sem duplicar dados.
 
 ## Endereços
 
@@ -29,6 +29,7 @@ duplicar dados.
 | Painel administrativo | http://localhost:8080/wp-admin |
 | API REST do WooCommerce | http://localhost:8080/wp-json/wc/v3 |
 | MySQL (validações SQL) | `localhost:3307` |
+| Mailpit (e-mails de teste: interface e API) | http://localhost:8025 |
 
 Usuários e senhas de teste: arquivo `.env` (copiado de `.env.example`).
 
@@ -43,7 +44,18 @@ Usuários e senhas de teste: arquivo `.env` (copiado de `.env.example`).
 
 ## O que é configurado (e o que não é)
 
-O script `setup.sh` configura apenas **infraestrutura**: idioma, moeda, país, tema e
-produtos de exemplo. As opções que são **regras de negócio** (criação de conta,
-compra como visitante, geração de senha etc.) ficam no padrão do WooCommerce até serem
-decididas pelo PO no refinamento de cada versão.
+O script `setup.sh` tem duas partes:
+
+1. **Infraestrutura:** idioma, moeda, país, tema e produtos de exemplo.
+2. **Decisões do PO:** opções que são regras de negócio, aprovadas no refinamento.
+   Cada linha cita a regra de origem (ex.: `RN-011`), documentada em
+   [`docs/business-requirements/`](../docs/business-requirements/).
+
+Opções ainda não decididas ficam no padrão do WooCommerce.
+
+## E-mails (Mailpit)
+
+A loja não envia e-mails reais. O plugin `mu-plugins/qualityflow-mailpit.php` redireciona
+todos os e-mails (cadastro, recuperação de senha) para o **Mailpit**, uma caixa de entrada
+local. Eles podem ser lidos na interface web ou pela API (`/api/v1/messages`), usada
+pelos testes automatizados.
