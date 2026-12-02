@@ -69,6 +69,9 @@ Java + Maven + JUnit 5 · Playwright for Java (Web) · REST Assured (API) ·
 Postman/Insomnia (exploratório) · SQL (validação de dados) · GitHub Actions (CI) ·
 Jira (gestão) · Git/GitHub (versionamento).
 
+- **Jira:** projeto `QF` (QualityFlow), site `lane123nibi.atlassian.net`, acessado pelo
+  conector da Atlassian. Tipos de item: Epic, História, Tarefa, Erro (bug), Subtask.
+  O ID do repositório vai no título do item (ex.: `US-001 - ...`).
 - **Não usar Selenium.** A automação Web é feita exclusivamente com Playwright for Java.
 - Não adicionar novas ferramentas sem justificar e pedir validação.
 

@@ -14,9 +14,9 @@ de loja virtual.
 |---|---|---|
 | 1 | Análise e entendimento de requisitos | 🔄 |
 | 2 | Identificação de regras de negócio | 🔄 |
-| 3 | Épicos e histórias de usuário | ⏳ |
+| 3 | Épicos e histórias de usuário | ✅ |
 | 4 | Refinamento de histórias | ⏳ |
-| 5 | Critérios de aceite | ⏳ |
+| 5 | Critérios de aceite | 🔄 |
 | 6 | Plano de testes | ⏳ |
 | 7 | Cenários e casos de teste | ⏳ |
 | 8 | Massa de testes | ⏳ |
