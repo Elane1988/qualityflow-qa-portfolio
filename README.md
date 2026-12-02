@@ -35,7 +35,7 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 | 8 | Massa de testes | ✅ [Massa e script de preparação](docs/test-cases/massa-de-testes-v1.md) |
 | 9 | Execução de testes manuais | ✅ 23 casos: 18 aprovados, 5 reprovados |
 | 10 | Registro de evidências | ✅ [Execução 01](docs/test-evidence/v1-execucao-01.md) |
-| 11 | Documentação de defeitos | ⏳ |
+| 11 | Documentação de defeitos | ✅ [4 defeitos](docs/bug-reports/README.md) no Jira (QF-25 a QF-28) |
 | 12 | Reteste e regressão | ⏳ |
 | 13 | Testes de API | ⏳ |
 | 14 | Validação de dados com SQL | ⏳ |
