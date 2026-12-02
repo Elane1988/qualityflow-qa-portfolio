@@ -1,0 +1,33 @@
+# Java / Maven
+target/
+*.class
+*.log
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Playwright
+test-results/
+playwright-report/
+.playwright/
+
+# Relatórios gerados localmente
+allure-results/
+allure-report/
+surefire-reports/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Segredos e configurações locais
+.env
+*.env.local
+.claude/settings.local.json
