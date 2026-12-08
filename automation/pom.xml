@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>br.com.qualityflow</groupId>
+    <artifactId>qualityflow-automation</artifactId>
+    <version>1.0.0</version>
+    <name>QualityFlow - testes automatizados</name>
+    <description>Testes de API/HTTP (REST Assured) e Web (Playwright) da loja QualityFlow</description>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <junit.version>5.13.4</junit.version>
+        <rest-assured.version>5.5.6</rest-assured.version>
+        <jackson.version>2.19.2</jackson.version>
+
+        <!-- Execução padrão: deixa de fora os testes que dependem de defeitos abertos. -->
+        <testes.incluir></testes.incluir>
+        <testes.excluir>defeito-aberto</testes.excluir>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Serializa os corpos JSON das requisições. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.3</version>
+                <configuration>
+                    <groups>${testes.incluir}</groups>
+                    <excludedGroups>${testes.excluir}</excludedGroups>
+                    <failIfNoTests>false</failIfNoTests>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Reteste: roda somente os testes ligados a defeitos abertos (mvnw test -Pdefeitos-abertos). -->
+        <profile>
+            <id>defeitos-abertos</id>
+            <properties>
+                <testes.incluir>defeito-aberto</testes.incluir>
+                <testes.excluir></testes.excluir>
+            </properties>
+        </profile>
+    </profiles>
+</project>
