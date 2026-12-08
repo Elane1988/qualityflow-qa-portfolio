@@ -17,6 +17,7 @@
         <junit.version>5.13.4</junit.version>
         <rest-assured.version>5.5.6</rest-assured.version>
         <jackson.version>2.19.2</jackson.version>
+        <mysql.version>9.4.0</mysql.version>
 
         <!-- Execução padrão: deixa de fora os testes que dependem de defeitos abertos. -->
         <testes.incluir></testes.incluir>
@@ -52,6 +53,13 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Driver JDBC do MySQL: camada SQL do plano de testes. -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>${mysql.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

@@ -38,6 +38,35 @@ public final class Config {
         return obrigatoria("TEST_CUSTOMER_PASSWORD");
     }
 
+    /** Mailpit, a caixa de e-mails de teste. MAILPIT_URL tem prioridade sobre MAILPIT_PORT. */
+    public static String urlDoMailpit() {
+        String url = opcional("MAILPIT_URL");
+        return url != null ? url : "http://localhost:" + obrigatoria("MAILPIT_PORT");
+    }
+
+    /** Conexão JDBC com o MySQL da loja, exposto no host pela porta DB_PORT. */
+    public static String urlDoBanco() {
+        String host = opcional("DB_HOST");
+        return "jdbc:mysql://" + (host != null ? host : "localhost") + ":" + obrigatoria("DB_PORT")
+                + "/" + obrigatoria("DB_NAME");
+    }
+
+    public static String usuarioDoBanco() {
+        return obrigatoria("DB_USER");
+    }
+
+    public static String senhaDoBanco() {
+        return obrigatoria("DB_PASSWORD");
+    }
+
+    static String opcional(String chave) {
+        String valor = System.getenv(chave);
+        if (valor == null || valor.isBlank()) {
+            valor = ARQUIVO_ENV.get(chave);
+        }
+        return valor == null || valor.isBlank() ? null : valor.trim();
+    }
+
     static String obrigatoria(String chave) {
         String valor = System.getenv(chave);
         if (valor == null || valor.isBlank()) {
