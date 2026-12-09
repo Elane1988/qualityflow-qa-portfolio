@@ -45,14 +45,31 @@ public final class Mailpit {
                 + ESPERA_MAXIMA.toSeconds() + " s");
     }
 
+    /**
+     * Assunto do e-mail mais recente enviado ao destinatário, aguardando o envio assíncrono.
+     */
+    public static String assuntoDaMensagemMaisRecente(String destinatario) {
+        Instant limite = Instant.now().plus(ESPERA_MAXIMA);
+        while (Instant.now().isBefore(limite)) {
+            Optional<String> assunto = mensagemMaisRecente(destinatario).map(m -> String.valueOf(m.get("Subject")));
+            if (assunto.isPresent()) {
+                return assunto.get();
+            }
+            pausar();
+        }
+        throw new AssertionError("Nenhum e-mail para " + destinatario + " em " + ESPERA_MAXIMA.toSeconds() + " s");
+    }
+
     private static Optional<String> idDaMensagemMaisRecente(String destinatario) {
+        return mensagemMaisRecente(destinatario).map(m -> String.valueOf(m.get("ID")));
+    }
+
+    private static Optional<Map<String, Object>> mensagemMaisRecente(String destinatario) {
         JsonPath lista = given().baseUri(Config.urlDoMailpit())
                 .queryParam("query", "to:\"" + destinatario + "\"")
                 .get("/api/v1/search").jsonPath();
         List<Map<String, Object>> mensagens = lista.getList("messages");
-        return mensagens == null || mensagens.isEmpty()
-                ? Optional.empty()
-                : Optional.of(String.valueOf(mensagens.get(0).get("ID")));
+        return mensagens == null || mensagens.isEmpty() ? Optional.empty() : Optional.of(mensagens.get(0));
     }
 
     private static String textoDaMensagem(String id) {

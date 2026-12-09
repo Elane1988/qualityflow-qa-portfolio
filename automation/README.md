@@ -86,7 +86,9 @@ o que evita injeção de SQL). As mesmas consultas, para rodar à mão, estão e
 - **Localizadores pelo que o cliente vê:** rótulo, papel e nome acessível (`getByLabel`,
   `getByRole`), sem XPath. São mais estáveis e, de quebra, conferem a acessibilidade.
 - **Isolamento:** um navegador por classe e um contexto novo (cookies limpos) por teste.
-- **Sem esperas fixas:** só a espera automática do Playwright, nada de `Thread.sleep`.
+- **Sem esperas fixas:** só a espera automática do Playwright e esperas por condição, nada
+  de `Thread.sleep`. Exemplo: o medidor de força da senha depende da biblioteca zxcvbn,
+  carregada depois da página; o Page Object espera ela estar pronta antes de digitar.
 - **Evidência em falha:** captura da tela e *trace* do Playwright em `target/evidencias`.
   O trace mostra passo a passo o que aconteceu (abrir em https://trace.playwright.dev).
 
@@ -115,6 +117,8 @@ quando houver:
 | `ContaNoBancoSqlTest.redefinicaoGravaNovoHash` | TC-020 | US-004-CA-02 | RN-006 | ✅ Passa |
 | `RedefinicaoFormTest.recusaNovaSenhaFraca` | TC-021 | US-004-CA-03 | RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
 | `RedefinicaoFormTest.linkValeVinteEQuatroHoras` | TC-022 | US-004-CA-04 | RN-007 | ✅ Passa |
+| `CadastroWebTest.cadastroComDadosValidos` (Web) | TC-002 | US-001-CA-02 | RN-011, RN-013 | ✅ Passa |
+| `CadastroWebTest.senhaFracaBloqueiaCadastro` (Web) | TC-007 | US-001-CA-05 | RN-010 | ✅ Passa (a tela bloqueia; o servidor não: BUG-001) |
 | `LoginLogoutWebTest.loginComCredenciaisValidas` (Web) | TC-010 | US-002-CA-01 | RN-001 | ✅ Passa |
 | `LoginLogoutWebTest.erroDeLoginNaoRevelaContas` (Web) | TC-013 | US-002-CA-04 | RN-012 | ❌ Falha: [BUG-003](../docs/bug-reports/BUG-003-login-revela-email-cadastrado.md) |
 | `LoginLogoutWebTest.sairDaConta` (Web) | TC-016 | US-003-CA-01 | RN-008 | ✅ Passa |
