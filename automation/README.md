@@ -1,14 +1,24 @@
 # Automação de testes — QualityFlow
 
 Projeto Maven com os testes automatizados da loja: API/HTTP com **REST Assured** (etapa 13),
-validação de dados no **MySQL** por JDBC (etapa 14) e, depois, Web com **Playwright for
-Java** (etapa 15).
+validação de dados no **MySQL** por JDBC (etapa 14) e Web com **Playwright for Java**
+no Chromium (etapa 15).
 
 ## Pré-requisitos
 
 - **JDK 21** (`JAVA_HOME` apontando para ele). O Maven não precisa estar instalado: o
   projeto usa o Maven Wrapper (`mvnw`).
 - Ambiente local no ar e massa de testes preparada (ver [environment/README.md](../environment/README.md)).
+- **Chromium do Playwright**, instalado uma única vez (cerca de 150 MB, fica em
+  `%LOCALAPPDATA%\ms-playwright`, fora do repositório):
+
+  ```powershell
+  .\mvnw.cmd test-compile
+  .\mvnw.cmd org.codehaus.mojo:exec-maven-plugin:3.5.1:java "-Dexec.mainClass=com.microsoft.playwright.CLI" "-Dexec.classpathScope=test" "-Dexec.args=install chromium"
+  ```
+
+  Os testes não baixam navegadores sozinhos (`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` no
+  `pom.xml`): o download é sempre uma ação explícita.
 
 ## Como rodar
 
@@ -23,6 +33,9 @@ cd automation
 | `mvnw test -Pdefeitos-abertos` | Só os testes com a tag `defeito-aberto`. É o reteste: falha enquanto o defeito existir |
 | `mvnw test -Dtestes.incluir=TC-006` | Um caso de teste específico, pela tag do TC |
 | `mvnw test -Dtestes.incluir=sql` | Só os testes que verificam o banco (camada SQL) |
+| `mvnw test -Dtestes.incluir=web` | Só os testes Web (navegador) |
+| `mvnw test -Dtestes.incluir=smoke` | Smoke: os fluxos P1 mais críticos |
+| `mvnw test -Dtestes.incluir=web -Dheadless=false` | Testes Web com a janela do navegador visível |
 
 ## Configuração
 
@@ -43,6 +56,8 @@ pelo filtro `support/OAuth1Filter`, sem bibliotecas extras.
 | `api` | Testes da API REST `/wp-json/wc/v3` |
 | `http` | Formulários da loja enviados direto ao servidor, sem navegador (PEND-011) |
 | `sql` | Validação de dados no MySQL depois de uma ação na loja |
+| `web` | Testes no navegador (Playwright): classe base `WebTest` e evidências em falha |
+| `web.pages` | Page Objects: uma classe por tela da loja |
 
 ### Por que testar formulários por HTTP
 
@@ -62,6 +77,18 @@ do TC-008 conferem as duas fontes.
 As consultas usam sempre `PreparedStatement` com parâmetros (nada é concatenado no SQL,
 o que evita injeção de SQL). As mesmas consultas, para rodar à mão, estão em
 [sql/v1-conta-do-cliente.sql](../sql/v1-conta-do-cliente.sql).
+
+### Como os testes Web são organizados
+
+- **Page Objects:** cada tela da loja é uma classe em `web/pages` (ex.: `MinhaContaPage`).
+  O teste diz *o que* o cliente faz; o Page Object sabe *onde* fica cada elemento. Se o
+  layout mudar, muda uma classe, não todos os testes.
+- **Localizadores pelo que o cliente vê:** rótulo, papel e nome acessível (`getByLabel`,
+  `getByRole`), sem XPath. São mais estáveis e, de quebra, conferem a acessibilidade.
+- **Isolamento:** um navegador por classe e um contexto novo (cookies limpos) por teste.
+- **Sem esperas fixas:** só a espera automática do Playwright, nada de `Thread.sleep`.
+- **Evidência em falha:** captura da tela e *trace* do Playwright em `target/evidencias`.
+  O trace mostra passo a passo o que aconteceu (abrir em https://trace.playwright.dev).
 
 ### Por que mexer no banco no TC-022
 
@@ -88,6 +115,10 @@ quando houver:
 | `ContaNoBancoSqlTest.redefinicaoGravaNovoHash` | TC-020 | US-004-CA-02 | RN-006 | ✅ Passa |
 | `RedefinicaoFormTest.recusaNovaSenhaFraca` | TC-021 | US-004-CA-03 | RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
 | `RedefinicaoFormTest.linkValeVinteEQuatroHoras` | TC-022 | US-004-CA-04 | RN-007 | ✅ Passa |
+| `LoginLogoutWebTest.loginComCredenciaisValidas` (Web) | TC-010 | US-002-CA-01 | RN-001 | ✅ Passa |
+| `LoginLogoutWebTest.erroDeLoginNaoRevelaContas` (Web) | TC-013 | US-002-CA-04 | RN-012 | ❌ Falha: [BUG-003](../docs/bug-reports/BUG-003-login-revela-email-cadastrado.md) |
+| `LoginLogoutWebTest.sairDaConta` (Web) | TC-016 | US-003-CA-01 | RN-008 | ✅ Passa |
+| `LoginLogoutWebTest.areaDoClienteBloqueadaAposSair` (Web) | TC-017 | US-003-CA-02 | RN-008 | ✅ Passa |
 
 Contas criadas durante os testes, inclusive as criadas indevidamente por um defeito, são
 excluídas ao final de cada teste.

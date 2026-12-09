@@ -18,6 +18,7 @@
         <rest-assured.version>5.5.6</rest-assured.version>
         <jackson.version>2.19.2</jackson.version>
         <mysql.version>9.4.0</mysql.version>
+        <playwright.version>1.65.2</playwright.version>
 
         <!-- Execução padrão: deixa de fora os testes que dependem de defeitos abertos. -->
         <testes.incluir></testes.incluir>
@@ -62,6 +63,13 @@
             <version>${mysql.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Automação Web (etapa 15). Navegador: só Chromium (decisão da PO). -->
+        <dependency>
+            <groupId>com.microsoft.playwright</groupId>
+            <artifactId>playwright</artifactId>
+            <version>${playwright.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -74,6 +82,11 @@
                     <groups>${testes.incluir}</groups>
                     <excludedGroups>${testes.excluir}</excludedGroups>
                     <failIfNoTests>false</failIfNoTests>
+                    <environmentVariables>
+                        <!-- Não baixa os navegadores durante os testes: o Chromium é instalado
+                             uma vez, de forma explícita (ver README). -->
+                        <PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD>1</PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD>
+                    </environmentVariables>
                 </configuration>
             </plugin>
         </plugins>
