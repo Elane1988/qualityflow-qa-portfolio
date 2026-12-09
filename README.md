@@ -42,7 +42,7 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 | 13 | Testes de API | ✅ [8 casos automatizados (REST Assured)](automation/README.md) e [coleção Postman](postman/README.md) |
 | 14 | Validação de dados com SQL | ✅ [6 casos verificados no MySQL](automation/README.md#por-que-validar-no-banco) e [consultas versionadas](sql/v1-conta-do-cliente.sql) |
 | 15 | Automação de testes | ✅ [9 casos Web com Playwright](automation/README.md#rastreabilidade): suíte com 32 testes verdes e 4 de reteste dos bugs com risco aceito |
-| 16 | Integração contínua (GitHub Actions) | ⏳ |
+| 16 | Integração contínua (GitHub Actions) | ✅ [Pipeline](https://github.com/Elane1988/qualityflow-qa-portfolio/actions/workflows/testes.yml) sobe a loja do zero e roda a regressão a cada push ([detalhes](automation/README.md#integração-contínua-github-actions)) |
 | 17 | Relatórios e indicadores de qualidade | ⏳ |
 
 ## Roteiro de versões

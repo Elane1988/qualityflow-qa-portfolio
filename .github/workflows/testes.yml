@@ -27,7 +27,7 @@ jobs:
 
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # A loja do CI nasce e morre nesta execução: senhas e chave da API são aleatórias,
       # geradas aqui e mascaradas no log. Não há secrets para guardar.
@@ -63,7 +63,7 @@ jobs:
         run: docker compose run --rm --entrypoint sh wpcli /scripts/test-data.sh
 
       - name: Instalar o JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -113,7 +113,7 @@ jobs:
 
       - name: Publicar relatórios e evidências
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: resultados-dos-testes
           path: resultados/
