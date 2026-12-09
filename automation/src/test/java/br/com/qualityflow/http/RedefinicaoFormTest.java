@@ -15,7 +15,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import static br.com.qualityflow.support.MassaDeTestes.SENHA_FORTE;
 import static br.com.qualityflow.support.MassaDeTestes.SENHA_FRACA;
@@ -94,12 +93,7 @@ class RedefinicaoFormTest {
     private String clienteDedicado(String prefixo) {
         String novo = MassaDeTestes.novo();
         String email = MassaDeTestes.emailDeTeste(prefixo, novo);
-        int id = WooApi.api()
-                .body(Map.of("email", email, "username", prefixo + "." + novo, "password", SENHA_FORTE))
-                .post("/customers")
-                .then().statusCode(201)
-                .extract().path("id");
-        criados.add(id);
+        criados.add(WooApi.criarCliente(email, prefixo + "." + novo, SENHA_FORTE));
         return email;
     }
 }

@@ -38,7 +38,7 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 | 11 | Documentação de defeitos | ✅ [4 defeitos](docs/bug-reports/README.md) no Jira (QF-25 a QF-28) |
 | 12 | Reteste e regressão | ⏳ |
 | 13 | Testes de API | ✅ [7 casos automatizados (REST Assured)](automation/README.md) e [coleção Postman](postman/README.md) |
-| 14 | Validação de dados com SQL | ⏳ |
+| 14 | Validação de dados com SQL | ✅ [6 casos verificados no MySQL](automation/README.md#por-que-validar-no-banco) e [consultas versionadas](sql/v1-conta-do-cliente.sql) |
 | 15 | Automação de testes | ⏳ |
 | 16 | Integração contínua (GitHub Actions) | ⏳ |
 | 17 | Relatórios e indicadores de qualidade | ⏳ |

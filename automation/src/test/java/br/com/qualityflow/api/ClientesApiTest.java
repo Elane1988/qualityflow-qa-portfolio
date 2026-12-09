@@ -1,5 +1,6 @@
 package br.com.qualityflow.api;
 
+import br.com.qualityflow.support.BancoDeDados;
 import br.com.qualityflow.support.MassaDeTestes;
 import br.com.qualityflow.support.WooApi;
 import io.restassured.response.Response;
@@ -23,6 +24,7 @@ import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.lessThan;
 import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * US-001 Cadastro de cliente — regras verificadas pela API REST {@code /wc/v3/customers}.
@@ -42,6 +44,7 @@ class ClientesApiTest {
 
     @Test
     @Tag("TC-006")
+    @Tag("sql")
     @DisplayName("TC-006 - Criação de cliente com e-mail já existente é recusada (RN-009)")
     void recusaEmailJaCadastrado() {
         String novo = MassaDeTestes.novo();
@@ -53,12 +56,15 @@ class ClientesApiTest {
                 .body("code", equalTo("registration-error-email-exists"))
                 .body("message", not(emptyOrNullString()));
 
-        // Equivale à contagem SQL do TC-005: continua existindo uma única conta com o e-mail.
+        // Duas fontes: a API e o banco precisam concordar que existe uma única conta.
         clientesComEmail(EMAIL_EXISTENTE).then().body("$", hasSize(1));
+        assertEquals(1, BancoDeDados.contasComEmail(EMAIL_EXISTENTE).size(), "uma única conta no banco");
+        assertEquals(List.of(), BancoDeDados.contasComLogin("outro." + novo), "nenhuma conta da tentativa no banco");
     }
 
     @Test
     @Tag("TC-008")
+    @Tag("sql")
     @Tag("defeito-aberto")
     @DisplayName("TC-008 - Criação de cliente com senha fraca é recusada (RN-010) [BUG-001]")
     void recusaSenhaFraca() {
@@ -71,6 +77,7 @@ class ClientesApiTest {
                 .statusCode(allOf(greaterThanOrEqualTo(400), lessThan(500)));
 
         clientesComEmail(email).then().body("$", hasSize(0));
+        assertEquals(List.of(), BancoDeDados.contasComEmail(email), "nenhuma conta gravada no banco");
     }
 
     private Response criarCliente(String email, String usuario, String senha) {

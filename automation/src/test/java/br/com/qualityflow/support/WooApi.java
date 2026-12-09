@@ -6,6 +6,7 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
 import java.util.List;
+import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 
@@ -29,6 +30,15 @@ public final class WooApi {
      */
     public static RequestSpecification api() {
         return given().spec(SPEC);
+    }
+
+    /** Cria um cliente para uso exclusivo de um teste (espera HTTP 201) e devolve o ID. */
+    public static int criarCliente(String email, String usuario, String senha) {
+        return api()
+                .body(Map.of("email", email, "username", usuario, "password", senha))
+                .post("/customers")
+                .then().statusCode(201)
+                .extract().path("id");
     }
 
     /** IDs das contas (qualquer papel) com o e-mail informado. */

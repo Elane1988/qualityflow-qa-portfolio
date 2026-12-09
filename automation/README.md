@@ -1,7 +1,8 @@
 # Automação de testes — QualityFlow
 
-Projeto Maven com os testes automatizados da loja: API/HTTP com **REST Assured** (etapa 13)
-e, depois, Web com **Playwright for Java** (etapa 15).
+Projeto Maven com os testes automatizados da loja: API/HTTP com **REST Assured** (etapa 13),
+validação de dados no **MySQL** por JDBC (etapa 14) e, depois, Web com **Playwright for
+Java** (etapa 15).
 
 ## Pré-requisitos
 
@@ -21,6 +22,7 @@ cd automation
 | `mvnw test` | Todos os testes, **exceto** os ligados a defeitos abertos. Deve ficar verde |
 | `mvnw test -Pdefeitos-abertos` | Só os testes com a tag `defeito-aberto`. É o reteste: falha enquanto o defeito existir |
 | `mvnw test -Dtestes.incluir=TC-006` | Um caso de teste específico, pela tag do TC |
+| `mvnw test -Dtestes.incluir=sql` | Só os testes que verificam o banco (camada SQL) |
 
 ## Configuração
 
@@ -40,6 +42,7 @@ pelo filtro `support/OAuth1Filter`, sem bibliotecas extras.
 | `support` | Cliente da API (`WooApi`), assinatura OAuth, formulários da loja (`LojaForm`), e-mails (`Mailpit`), banco (`BancoDeDados`), massa de testes |
 | `api` | Testes da API REST `/wp-json/wc/v3` |
 | `http` | Formulários da loja enviados direto ao servidor, sem navegador (PEND-011) |
+| `sql` | Validação de dados no MySQL depois de uma ação na loja |
 
 ### Por que testar formulários por HTTP
 
@@ -48,6 +51,17 @@ Na tela, o navegador bloqueia campos vazios e o medidor bloqueia senhas fracas. 
 o token que o WordPress exige contra envio forjado, e envia o POST), mas sem essa
 proteção. Assim o teste verifica se a regra existe **no servidor**, que é onde ela não
 pode ser contornada.
+
+### Por que validar no banco
+
+A tela e a API mostram o que o sistema **diz** que fez; o banco mostra o que ele **gravou**.
+Só no banco dá para confirmar o papel do usuário (`customer`), que a senha virou um hash
+e que uma tentativa recusada não deixou uma conta escondida. Os testes de API do TC-006 e
+do TC-008 conferem as duas fontes.
+
+As consultas usam sempre `PreparedStatement` com parâmetros (nada é concatenado no SQL,
+o que evita injeção de SQL). As mesmas consultas, para rodar à mão, estão em
+[sql/v1-conta-do-cliente.sql](../sql/v1-conta-do-cliente.sql).
 
 ### Por que mexer no banco no TC-022
 
@@ -63,12 +77,15 @@ quando houver:
 
 | Teste | TC | CA | Regra | Situação |
 |---|---|---|---|---|
-| `ClientesApiTest.recusaEmailJaCadastrado` | TC-006 | US-001-CA-04 | RN-009 | ✅ Passa |
-| `ClientesApiTest.recusaSenhaFraca` | TC-008 | US-001-CA-06 | RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
+| `ContaNoBancoSqlTest.cadastroGravaContaComPapelCliente` | TC-003 | US-001-CA-02 | RN-011, RN-013 | ✅ Passa |
+| `ContaNoBancoSqlTest.emailExistenteNaoDuplicaConta` | TC-005 | US-001-CA-04 | RN-009 | ✅ Passa |
+| `ClientesApiTest.recusaEmailJaCadastrado` (API + SQL) | TC-006 | US-001-CA-04 | RN-009 | ✅ Passa |
+| `ClientesApiTest.recusaSenhaFraca` (API + SQL) | TC-008 | US-001-CA-06 | RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
 | `CadastroFormTest.recusaEmailVazio` | TC-004 (linha 2) | US-001-CA-03 | RN-011 | ✅ Passa |
 | `CadastroFormTest.recusaUsuarioOuSenhaVazios` | TC-004 (linhas 1 e 3) | US-001-CA-03 | RN-013, RN-014 | ❌ Falha: [BUG-002](../docs/bug-reports/BUG-002-cadastro-aceita-campos-vazios.md) |
 | `LoginFormTest.recusaCampoObrigatorioVazio` | TC-011 | US-002-CA-02 | RN-002 | ✅ Passa |
 | `LoginFormTest.duracaoDaSessao` | TC-014 | US-002-CA-05 | RN-004, RN-005 | ✅ Passa |
+| `ContaNoBancoSqlTest.redefinicaoGravaNovoHash` | TC-020 | US-004-CA-02 | RN-006 | ✅ Passa |
 | `RedefinicaoFormTest.recusaNovaSenhaFraca` | TC-021 | US-004-CA-03 | RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
 | `RedefinicaoFormTest.linkValeVinteEQuatroHoras` | TC-022 | US-004-CA-04 | RN-007 | ✅ Passa |
 
