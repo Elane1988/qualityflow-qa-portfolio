@@ -1,5 +1,7 @@
 # QualityFlow QA Portfolio
 
+[![Testes](https://github.com/Elane1988/qualityflow-qa-portfolio/actions/workflows/testes.yml/badge.svg)](https://github.com/Elane1988/qualityflow-qa-portfolio/actions/workflows/testes.yml)
+
 Portfólio de **QA Engineering** que mostra o ciclo completo de qualidade de software,
 do entendimento da necessidade de negócio até os testes automatizados rodando em
 integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce**.

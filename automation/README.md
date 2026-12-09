@@ -100,6 +100,22 @@ teste "envelhece" a solicitação: altera só o horário gravado em
 `wp_users.user_activation_key` (formato `horário:hash`) para 5 minutos antes e 5 minutos
 depois do limite, e abre o link recebido no Mailpit.
 
+## Integração contínua (GitHub Actions)
+
+O workflow [`.github/workflows/testes.yml`](../.github/workflows/testes.yml) roda a cada
+push ou pull request na `main` (e manualmente, em **Actions → Testes → Run workflow**):
+
+| Passo | O que faz |
+|---|---|
+| Credenciais descartáveis | Gera senhas e chave da API aleatórias para esta execução (mascaradas no log). Não há secrets para guardar: a loja do CI nasce e morre na execução |
+| Loja | `docker compose up`, `setup.sh` e `test-data.sh`, como no ambiente local |
+| Java e navegador | JDK 21 (Temurin, com cache do Maven) e Chromium do Playwright |
+| Regressão | `mvnw test`. **Decide a cor da execução** |
+| Reteste informativo | `mvnw test -Pdefeitos-abertos`: defeitos com risco aceito. Falha de propósito e não muda a cor |
+| Resumo e evidências | Tabela de resultados na página da execução; relatórios do JUnit e capturas/*traces* do Playwright no artefato `resultados-dos-testes` |
+
+O selo no README principal mostra o resultado da última execução na `main`.
+
 ## Rastreabilidade
 
 Cada teste tem o ID do caso de teste na tag JUnit e no `@DisplayName`, além do bug
