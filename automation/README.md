@@ -123,6 +123,9 @@ quando houver:
 | `LoginLogoutWebTest.erroDeLoginNaoRevelaContas` (Web) | TC-013 | US-002-CA-04 | RN-012 | ❌ Falha: [BUG-003](../docs/bug-reports/BUG-003-login-revela-email-cadastrado.md) |
 | `LoginLogoutWebTest.sairDaConta` (Web) | TC-016 | US-003-CA-01 | RN-008 | ✅ Passa |
 | `LoginLogoutWebTest.areaDoClienteBloqueadaAposSair` (Web) | TC-017 | US-003-CA-02 | RN-008 | ✅ Passa |
+| `RecuperacaoDeSenhaWebTest.solicitarRedefinicao` (Web) | TC-018 | US-004-CA-01 | RN-006 | ✅ Passa |
+| `RecuperacaoDeSenhaWebTest.definirNovaSenhaPeloLink` (Web) | TC-019 | US-004-CA-02 | RN-006, RN-010 | ✅ Passa |
+| `RecuperacaoDeSenhaWebTest.solicitacaoNaoRevelaContas` (Web) | TC-023 | US-004-CA-05 | RN-012 | ❌ Falha: [BUG-004](../docs/bug-reports/BUG-004-recuperacao-revela-email-inexistente.md) |
 
 Contas criadas durante os testes, inclusive as criadas indevidamente por um defeito, são
 excluídas ao final de cada teste.

@@ -60,16 +60,38 @@ public final class Mailpit {
         throw new AssertionError("Nenhum e-mail para " + destinatario + " em " + ESPERA_MAXIMA.toSeconds() + " s");
     }
 
+    /** Quantos e-mails o destinatário já recebeu. */
+    public static int quantidadeDeMensagens(String destinatario) {
+        return busca(destinatario).getInt("messages_count");
+    }
+
+    /** Espera o destinatário chegar a {@code esperado} e-mails (o envio é assíncrono). */
+    public static void aguardarQuantidadeDeMensagens(String destinatario, int esperado) {
+        Instant limite = Instant.now().plus(ESPERA_MAXIMA);
+        while (Instant.now().isBefore(limite)) {
+            if (quantidadeDeMensagens(destinatario) >= esperado) {
+                return;
+            }
+            pausar();
+        }
+        throw new AssertionError("Esperava " + esperado + " e-mail(s) para " + destinatario + " em "
+                + ESPERA_MAXIMA.toSeconds() + " s; recebidos: " + quantidadeDeMensagens(destinatario));
+    }
+
     private static Optional<String> idDaMensagemMaisRecente(String destinatario) {
         return mensagemMaisRecente(destinatario).map(m -> String.valueOf(m.get("ID")));
     }
 
     private static Optional<Map<String, Object>> mensagemMaisRecente(String destinatario) {
-        JsonPath lista = given().baseUri(Config.urlDoMailpit())
+        List<Map<String, Object>> mensagens = busca(destinatario).getList("messages");
+        return mensagens == null || mensagens.isEmpty() ? Optional.empty() : Optional.of(mensagens.get(0));
+    }
+
+    /** Busca no Mailpit; os resultados vêm do mais recente para o mais antigo. */
+    private static JsonPath busca(String destinatario) {
+        return given().baseUri(Config.urlDoMailpit())
                 .queryParam("query", "to:\"" + destinatario + "\"")
                 .get("/api/v1/search").jsonPath();
-        List<Map<String, Object>> mensagens = lista.getList("messages");
-        return mensagens == null || mensagens.isEmpty() ? Optional.empty() : Optional.of(mensagens.get(0));
     }
 
     private static String textoDaMensagem(String id) {

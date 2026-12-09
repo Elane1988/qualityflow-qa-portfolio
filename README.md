@@ -39,7 +39,7 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 | 12 | Reteste e regressão | ⏳ |
 | 13 | Testes de API | ✅ [7 casos automatizados (REST Assured)](automation/README.md) e [coleção Postman](postman/README.md) |
 | 14 | Validação de dados com SQL | ✅ [6 casos verificados no MySQL](automation/README.md#por-que-validar-no-banco) e [consultas versionadas](sql/v1-conta-do-cliente.sql) |
-| 15 | Automação de testes | 🔄 Web com Playwright em andamento: [6 de 9 casos](automation/README.md#rastreabilidade) |
+| 15 | Automação de testes | ✅ [9 casos Web com Playwright](automation/README.md#rastreabilidade): suíte com 23 testes verdes e 6 de reteste dos bugs abertos |
 | 16 | Integração contínua (GitHub Actions) | ⏳ |
 | 17 | Relatórios e indicadores de qualidade | ⏳ |
 
