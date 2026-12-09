@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static br.com.qualityflow.support.MassaDeTestes.SENHA_FORTE;
+import static br.com.qualityflow.support.MassaDeTestes.SENHA_FRACA;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -53,6 +54,28 @@ class CadastroFormTest {
                                 .anyMatch(a -> a.contains("e-mail válido")),
                         "deve avisar sobre o e-mail; avisos: " + LojaForm.avisosDeErro(resposta)),
                 () -> assertEquals(List.of(), WooApi.idsDeClientesComTermo(usuario), "nenhuma conta criada"));
+    }
+
+    /**
+     * BUG-001, ponto de entrada A: o formulário enviado sem o bloqueio do medidor do
+     * navegador. Complementa o TC-007 (Web), que verifica o bloqueio na tela.
+     */
+    @Test
+    @Tag("TC-007")
+    @Tag("BUG-001")
+    @DisplayName("TC-007 (servidor) - Cadastro com senha fraca é recusado pelo servidor (RN-010) [regressão do BUG-001]")
+    void recusaSenhaFracaNoServidor() {
+        String novo = MassaDeTestes.novo();
+        String email = MassaDeTestes.emailDeTeste("fraca.form", novo);
+        paraLimpar.add(email);
+
+        Response resposta = new LojaForm().enviarCadastro("fraca.form." + novo, email, SENHA_FRACA);
+
+        assertAll(
+                () -> assertFalse(LojaForm.sessaoIniciada(resposta), "não deve iniciar sessão"),
+                () -> assertTrue(LojaForm.avisosDeErro(resposta).stream().anyMatch(a -> a.contains("12 caracteres")),
+                        "deve explicar a regra de senha; avisos: " + LojaForm.avisosDeErro(resposta)),
+                () -> assertEquals(List.of(), WooApi.idsDeClientesComEmail(email), "nenhuma conta criada"));
     }
 
     @ParameterizedTest(name = "TC-004 linha {index} - campo vazio: {0}")

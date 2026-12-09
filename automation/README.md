@@ -31,6 +31,7 @@ cd automation
 |---|---|
 | `mvnw test` | Todos os testes, **exceto** os ligados a defeitos abertos. Deve ficar verde |
 | `mvnw test -Pdefeitos-abertos` | Só os testes com a tag `defeito-aberto`. É o reteste: falha enquanto o defeito existir |
+| `mvnw test -Dtestes.incluir=BUG-001` | Regressão de um defeito já corrigido, pela tag do bug |
 | `mvnw test -Dtestes.incluir=TC-006` | Um caso de teste específico, pela tag do TC |
 | `mvnw test -Dtestes.incluir=sql` | Só os testes que verificam o banco (camada SQL) |
 | `mvnw test -Dtestes.incluir=web` | Só os testes Web (navegador) |
@@ -109,23 +110,25 @@ quando houver:
 | `ContaNoBancoSqlTest.cadastroGravaContaComPapelCliente` | TC-003 | US-001-CA-02 | RN-011, RN-013 | ✅ Passa |
 | `ContaNoBancoSqlTest.emailExistenteNaoDuplicaConta` | TC-005 | US-001-CA-04 | RN-009 | ✅ Passa |
 | `ClientesApiTest.recusaEmailJaCadastrado` (API + SQL) | TC-006 | US-001-CA-04 | RN-009 | ✅ Passa |
-| `ClientesApiTest.recusaSenhaFraca` (API + SQL) | TC-008 | US-001-CA-06 | RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
+| `ClientesApiTest.recusaSenhaFraca` (API + SQL) | TC-008 | US-001-CA-06 | RN-010 | ✅ Passa (regressão do [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md), corrigido) |
+| `ClientesApiTest.politicaDeSenhaNoServidor` (API + SQL) | TC-024 | US-001-CA-06 | RN-010 | ✅ Passa (6 linhas: limite e combinações) |
 | `CadastroFormTest.recusaEmailVazio` | TC-004 (linha 2) | US-001-CA-03 | RN-011 | ✅ Passa |
-| `CadastroFormTest.recusaUsuarioOuSenhaVazios` | TC-004 (linhas 1 e 3) | US-001-CA-03 | RN-013, RN-014 | ❌ Falha: [BUG-002](../docs/bug-reports/BUG-002-cadastro-aceita-campos-vazios.md) |
+| `CadastroFormTest.recusaSenhaFracaNoServidor` | TC-007 (servidor) | US-001-CA-05 | RN-010 | ✅ Passa (regressão do BUG-001) |
+| `CadastroFormTest.recusaUsuarioOuSenhaVazios` | TC-004 (linhas 1 e 3) | US-001-CA-03 | RN-013, RN-014 | ❌ Falha: [BUG-002](../docs/bug-reports/BUG-002-cadastro-aceita-campos-vazios.md) (risco aceito) |
 | `LoginFormTest.recusaCampoObrigatorioVazio` | TC-011 | US-002-CA-02 | RN-002 | ✅ Passa |
 | `LoginFormTest.duracaoDaSessao` | TC-014 | US-002-CA-05 | RN-004, RN-005 | ✅ Passa |
 | `ContaNoBancoSqlTest.redefinicaoGravaNovoHash` | TC-020 | US-004-CA-02 | RN-006 | ✅ Passa |
-| `RedefinicaoFormTest.recusaNovaSenhaFraca` | TC-021 | US-004-CA-03 | RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
+| `RedefinicaoFormTest.recusaNovaSenhaFraca` | TC-021 | US-004-CA-03 | RN-010 | ✅ Passa (regressão do BUG-001) |
 | `RedefinicaoFormTest.linkValeVinteEQuatroHoras` | TC-022 | US-004-CA-04 | RN-007 | ✅ Passa |
 | `CadastroWebTest.cadastroComDadosValidos` (Web) | TC-002 | US-001-CA-02 | RN-011, RN-013 | ✅ Passa |
-| `CadastroWebTest.senhaFracaBloqueiaCadastro` (Web) | TC-007 | US-001-CA-05 | RN-010 | ✅ Passa (a tela bloqueia; o servidor não: BUG-001) |
+| `CadastroWebTest.senhaFracaBloqueiaCadastro` (Web) | TC-007 | US-001-CA-05 | RN-010 | ✅ Passa (a tela bloqueia; o servidor também, desde a correção do BUG-001) |
 | `LoginLogoutWebTest.loginComCredenciaisValidas` (Web) | TC-010 | US-002-CA-01 | RN-001 | ✅ Passa |
-| `LoginLogoutWebTest.erroDeLoginNaoRevelaContas` (Web) | TC-013 | US-002-CA-04 | RN-012 | ❌ Falha: [BUG-003](../docs/bug-reports/BUG-003-login-revela-email-cadastrado.md) |
+| `LoginLogoutWebTest.erroDeLoginNaoRevelaContas` (Web) | TC-013 | US-002-CA-04 | RN-012 | ❌ Falha: [BUG-003](../docs/bug-reports/BUG-003-login-revela-email-cadastrado.md) (risco aceito) |
 | `LoginLogoutWebTest.sairDaConta` (Web) | TC-016 | US-003-CA-01 | RN-008 | ✅ Passa |
 | `LoginLogoutWebTest.areaDoClienteBloqueadaAposSair` (Web) | TC-017 | US-003-CA-02 | RN-008 | ✅ Passa |
 | `RecuperacaoDeSenhaWebTest.solicitarRedefinicao` (Web) | TC-018 | US-004-CA-01 | RN-006 | ✅ Passa |
 | `RecuperacaoDeSenhaWebTest.definirNovaSenhaPeloLink` (Web) | TC-019 | US-004-CA-02 | RN-006, RN-010 | ✅ Passa |
-| `RecuperacaoDeSenhaWebTest.solicitacaoNaoRevelaContas` (Web) | TC-023 | US-004-CA-05 | RN-012 | ❌ Falha: [BUG-004](../docs/bug-reports/BUG-004-recuperacao-revela-email-inexistente.md) |
+| `RecuperacaoDeSenhaWebTest.solicitacaoNaoRevelaContas` (Web) | TC-023 | US-004-CA-05 | RN-012 | ❌ Falha: [BUG-004](../docs/bug-reports/BUG-004-recuperacao-revela-email-inexistente.md) (risco aceito) |
 
 Contas criadas durante os testes, inclusive as criadas indevidamente por um defeito, são
 excluídas ao final de cada teste.

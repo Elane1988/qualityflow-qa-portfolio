@@ -40,6 +40,8 @@ services:
       - wp_data:/var/www/html
       # Envia os e-mails do WordPress para o Mailpit (SMTP local)
       - ./mu-plugins/qualityflow-mailpit.php:/var/www/html/wp-content/mu-plugins/qualityflow-mailpit.php:ro
+      # Correção do BUG-001: política de senha (RN-010) aplicada também no servidor
+      - ./mu-plugins/qualityflow-politica-de-senha.php:/var/www/html/wp-content/mu-plugins/qualityflow-politica-de-senha.php:ro
 
   # Caixa de e-mail falsa: recebe tudo o que a loja envia (cadastro, recuperação de senha).
   # Interface web e API em http://localhost:${MAILPIT_PORT}

@@ -80,6 +80,15 @@ O script `setup.sh` tem duas partes:
 
 Opções ainda não decididas ficam no padrão do WooCommerce.
 
+## Plugins da QualityFlow (`mu-plugins/`)
+
+Customizações da loja, carregadas automaticamente pelo WordPress (*must-use plugins*):
+
+| Plugin | Para quê |
+|---|---|
+| `qualityflow-mailpit.php` | Envia todos os e-mails da loja para o Mailpit |
+| `qualityflow-politica-de-senha.php` | Correção do BUG-001: o servidor recusa senha fraca (RN-010) no cadastro, na redefinição e na API |
+
 ## E-mails (Mailpit)
 
 A loja não envia e-mails reais. O plugin `mu-plugins/qualityflow-mailpit.php` redireciona

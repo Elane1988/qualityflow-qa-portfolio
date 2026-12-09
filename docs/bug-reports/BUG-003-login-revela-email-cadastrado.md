@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Aberto |
+| Status | Aberto · **risco aceito pelo PO** (2026-12-09), correção adiada |
 | Severidade | **Média** |
 | Prioridade | **Média** (PO, 2026-12-02) |
 | Regra violada | RN-012: mensagens de erro do login não revelam se a conta existe |
@@ -57,3 +57,10 @@ exibidas sem tratamento pelo WooCommerce.
 - Comportamento padrão da plataforma: a correção exige customização das mensagens (filtro
   de erros de autenticação) ou um plugin de segurança. A decisão é do PO.
 - Reteste: TC-013.
+
+## Decisão do PO (2026-12-09)
+
+Risco aceito para a V1: o defeito continua aberto e a correção fica para uma próxima versão.
+O teste automatizado continua no grupo `defeito-aberto` (`mvnw test -Pdefeitos-abertos`) e
+serve de reteste quando houver correção. Reteste 01: segue reprovado, como esperado
+([evidência](../test-evidence/v1-reteste-01.md)).

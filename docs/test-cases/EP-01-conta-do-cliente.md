@@ -6,8 +6,8 @@
 | Histórias | [EP-01-conta-do-cliente](../user-stories/EP-01-conta-do-cliente.md) |
 | Plano de testes | [01-plano-de-testes-v1-conta-do-cliente](../test-plan/01-plano-de-testes-v1-conta-do-cliente.md) |
 | Ambiente | Loja http://localhost:8080 · Mailpit http://localhost:8025 · MySQL `localhost:3307` |
-| Versão do documento | 1.0 |
-| Data | 2026-12-02 |
+| Versão do documento | 1.1 (TC-024 incluído após a correção do BUG-001) |
+| Data | 2026-12-02 · revisão 2026-12-09 |
 | Status | Aprovado |
 
 **Convenções**
@@ -303,6 +303,8 @@ administrador configurada no `.env`.
 **Observações:**
 - **Possível defeito:** não se sabe se o servidor valida a força da senha (requisitos,
   seção 7). Se a API responder 201 e a contagem for 1, abrir defeito contra a RN-010.
+  Confirmado como **BUG-001** na execução 01; corrigido e retestado em 2026-12-09
+  (agora a API responde 400 com o código `qualityflow_senha_fraca`).
 - Primeira execução exploratória no Postman; depois, automatizado com REST Assured.
 - Limpeza: se o cliente for criado, remover com `DELETE /wp-json/wc/v3/customers/{id}?force=true`.
 
@@ -334,14 +336,53 @@ administrador configurada no `.env`.
 
 ---
 
+### TC-024 — Política de senha no servidor: limite e combinações
+
+| Campo | Valor |
+|---|---|
+| Cenário | CT-006 |
+| Critério de aceite | US-001-CA-06 |
+| Regras | RN-010 (regra do servidor aprovada em 2026-12-09) |
+| Prioridade | P1 |
+| Camada | API (REST Assured) e SQL |
+| Tipo | Positivo e negativo (valor limite + tabela de decisão) |
+
+**Origem:** criado na correção do BUG-001, para fixar a regra do servidor: no mínimo
+**12 caracteres**, com maiúscula, minúscula, número e símbolo.
+
+**Técnicas:** **valor limite** no tamanho (11 x 12 caracteres) e **tabela de decisão** nas
+classes de caractere: cada linha negativa tira **uma única** condição da senha aceita, para
+que a causa da recusa seja inequívoca.
+
+**Dados:**
+| # | Senha | O que muda | Esperado |
+|---|---|---|---|
+| 1 | `Ab1#efghijkl` | 12 caracteres, todas as classes (limite aceito) | HTTP 201 |
+| 2 | `Ab1#efghijk` | 11 caracteres (limite recusado) | HTTP 400 |
+| 3 | `ab1#efghijkl` | Sem maiúscula | HTTP 400 |
+| 4 | `AB1#EFGHIJKL` | Sem minúscula | HTTP 400 |
+| 5 | `Abc#efghijkl` | Sem número | HTTP 400 |
+| 6 | `Ab1defghijkl` | Sem símbolo | HTTP 400 |
+
+**Passos (para cada linha):** `POST /wp-json/wc/v3/customers` com e-mail
+`politica.{novo}@qualityflow.test` e a senha da linha; nas linhas recusadas, contar as
+contas com o e-mail no banco.
+
+**Resultado esperado:**
+- Linha 1: cliente criado (remover ao final).
+- Linhas 2 a 6: HTTP **400**, código `qualityflow_senha_fraca`, mensagem citando os
+  12 caracteres; contagem no banco = **0**.
+
+---
+
 ### Resumo da US-001
 
 | Camada | TCs |
 |---|---|
 | Manual | TC-001, TC-002, TC-004, TC-005, TC-007, TC-009 |
-| API/HTTP | TC-004, TC-006, TC-008 |
+| API/HTTP | TC-004, TC-006, TC-008, TC-024 |
 | Web (Playwright) | TC-002, TC-007 |
-| SQL | TC-003, TC-005, TC-006, TC-008 |
+| SQL | TC-003, TC-005, TC-006, TC-008, TC-024 |
 
 Todos os 7 CAs da US-001 cobertos, nas camadas previstas na matriz do plano de testes.
 
@@ -748,6 +789,7 @@ forte da massa (para não alterar a senha do cliente fixo); redefinição solici
 - **Possível defeito:** na tela, o medidor bloqueia a senha fraca. O teste HTTP envia o
   formulário direto ao servidor; se a senha for aceita, abrir defeito contra a RN-010
   (a regra vale também para requisições diretas).
+- Confirmado como **BUG-001**; corrigido e retestado em 2026-12-09.
 
 ---
 
@@ -831,11 +873,11 @@ solicitada e link guardado, sem usar.
 
 | História | CTs | TCs | Manual | API/HTTP | Web | SQL |
 |---|---|---|---|---|---|---|
-| US-001 Cadastro | 7 | 9 | 6 | 3 | 2 | 4 |
+| US-001 Cadastro | 7 | 10 | 6 | 4 | 2 | 5 |
 | US-002 Login | 6 | 6 | 6 | 2 | 2 | 0 |
 | US-003 Logout | 2 | 2 | 2 | 0 | 2 | 0 |
 | US-004 Recuperação | 5 | 6 | 5 | 2 | 3 | 2 |
-| **Total** | **20** | **23** | **19** | **7** | **9** | **6** |
+| **Total** | **20** | **24** | **19** | **8** | **9** | **7** |
 
 Um TC pode cobrir mais de uma camada. Todos os 20 CAs estão cobertos nas camadas da
 matriz do plano de testes.
@@ -846,5 +888,5 @@ matriz do plano de testes.
 |---|---|---|
 | TC-013 | Defeito esperado: mensagens de login diferentes (E-01, E-02) | RN-012 |
 | TC-023 | Defeito esperado: recuperação revela e-mail inexistente (E-03) | RN-012 |
-| TC-008 | Possível defeito: a API pode aceitar senha fraca | RN-010 |
-| TC-021 | Possível defeito: o servidor pode aceitar senha fraca na redefinição | RN-010 |
+| TC-008 | Possível defeito: a API pode aceitar senha fraca (confirmado: BUG-001, corrigido) | RN-010 |
+| TC-021 | Possível defeito: o servidor pode aceitar senha fraca na redefinição (confirmado: BUG-001, corrigido) | RN-010 |

@@ -36,10 +36,10 @@ integração contínua, aplicado a um **sistema real de e-commerce: WooCommerce*
 | 9 | Execução de testes manuais | ✅ 23 casos: 18 aprovados, 5 reprovados |
 | 10 | Registro de evidências | ✅ [Execução 01](docs/test-evidence/v1-execucao-01.md) |
 | 11 | Documentação de defeitos | ✅ [4 defeitos](docs/bug-reports/README.md) no Jira (QF-25 a QF-28) |
-| 12 | Reteste e regressão | ⏳ |
-| 13 | Testes de API | ✅ [7 casos automatizados (REST Assured)](automation/README.md) e [coleção Postman](postman/README.md) |
+| 12 | Reteste e regressão | ✅ [BUG-001 corrigido e retestado; regressão com 32 testes verdes](docs/test-evidence/v1-reteste-01.md) |
+| 13 | Testes de API | ✅ [8 casos automatizados (REST Assured)](automation/README.md) e [coleção Postman](postman/README.md) |
 | 14 | Validação de dados com SQL | ✅ [6 casos verificados no MySQL](automation/README.md#por-que-validar-no-banco) e [consultas versionadas](sql/v1-conta-do-cliente.sql) |
-| 15 | Automação de testes | ✅ [9 casos Web com Playwright](automation/README.md#rastreabilidade): suíte com 23 testes verdes e 6 de reteste dos bugs abertos |
+| 15 | Automação de testes | ✅ [9 casos Web com Playwright](automation/README.md#rastreabilidade): suíte com 32 testes verdes e 4 de reteste dos bugs com risco aceito |
 | 16 | Integração contínua (GitHub Actions) | ⏳ |
 | 17 | Relatórios e indicadores de qualidade | ⏳ |
 

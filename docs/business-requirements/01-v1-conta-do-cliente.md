@@ -53,7 +53,7 @@ de administrador). Será explorada na etapa de testes de API.
 | RN-007 | O link de redefinição de senha vale por 24 horas. | Padrão da plataforma (lido no ambiente) | `password_reset_expiration` = 86400 s | Aprovada |
 | RN-008 | Ao sair (logout), a sessão é encerrada e "Minha conta" volta a exigir login. | Documentação WooCommerce | Endpoint `customer-logout` | Aprovada (confirmar na execução) |
 | RN-009 | Não pode existir mais de uma conta com o mesmo e-mail. | Padrão da plataforma (WordPress) | Cadastro de usuários | Aprovada |
-| RN-010 | A senha (no cadastro e na redefinição) deve atingir o nível mínimo de força 3 ("forte"). A regra vale na tela **e** em requisições diretas à API; senha fraca deve ser recusada pelo servidor. | Configuração da loja · Decisão do PO | `woocommerce_min_password_strength` = 3; PEND-007 | Aprovada |
+| RN-010 | A senha (no cadastro e na redefinição) deve atingir o nível mínimo de força 3 ("forte"). A regra vale na tela **e** em requisições diretas à API; senha fraca deve ser recusada pelo servidor. No servidor, "forte" = no mínimo 12 caracteres, com maiúscula, minúscula, número e símbolo (decisão de 2026-12-09). | Configuração da loja · Decisão do PO | `woocommerce_min_password_strength` = 3; PEND-007 | Aprovada |
 | RN-011 | O visitante pode criar a própria conta pela página "Minha conta". | Decisão do PO | PEND-001; opção "Permitir que clientes criem uma conta na página Minha conta" | Aprovada |
 | RN-012 | As mensagens de erro do login e da recuperação de senha **não podem revelar** se o e-mail ou usuário está cadastrado (mensagem genérica). | Decisão do PO | PEND-005; evidências E-01 a E-03 | Aprovada |
 | RN-013 | No cadastro, o cliente escolhe o próprio nome de usuário. | Decisão do PO | PEND-002; opção "Gerar nome de usuário automaticamente" desativada | Aprovada |
@@ -120,3 +120,5 @@ de administrador). Será explorada na etapa de testes de API.
 | 2026-12-02 | PEND-009: títulos das páginas em português (RN-016) | Autora (PO) | Consistência da loja em pt-BR |
 | 2026-12-02 | PEND-010: duração da sessão no padrão da plataforma (RN-005) | Autora (PO) | Sem ganho para o escopo da V1 |
 | 2026-12-02 | RN-001 a RN-004 e RN-006 a RN-009 aprovadas; documento aprovado (v1.0) | Autora (PO) | Comportamentos observados aceitos como regra da QualityFlow |
+| 2026-12-09 | BUG-001: corrigir com plugin da QualityFlow; regra no servidor = 12+ caracteres com maiúscula, minúscula, número e símbolo (RN-010) | Autora (PO) | Severidade alta; regra explícita, igual à dica da loja e testável por valor limite, sem ferramenta nova |
+| 2026-12-09 | BUG-002, BUG-003 e BUG-004: risco aceito na V1, correção adiada | Autora (PO) | Severidade média; reteste automatizado pronto para quando houver correção |

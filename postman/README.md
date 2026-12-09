@@ -38,7 +38,7 @@ parâmetros na query e a chave vinda do ambiente.
 |---|---|---|---|
 | 00 - Exploração | Listar clientes, buscar por e-mail | Massa M-01 | ✅ Passa |
 | TC-006 - E-mail já cadastrado | Criar com e-mail existente, conferir conta única | US-001-CA-04 · RN-009 | ✅ Passa |
-| TC-008 - Senha fraca | Criar com senha `123456`, conferir que nada foi criado | US-001-CA-06 · RN-010 | ❌ Falha: [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) |
+| TC-008 - Senha fraca | Criar com senha `123456`, conferir que nada foi criado | US-001-CA-06 · RN-010 | ✅ Passa desde a correção do [BUG-001](../docs/bug-reports/BUG-001-servidor-aceita-senha-fraca.md) (HTTP 400) |
 | 99 - Limpeza | Excluir a conta criada por um defeito | — | Pulada se nada foi criado |
 
 A variável `{{novo}}` gera um sufixo único (data e hora) por execução, como na

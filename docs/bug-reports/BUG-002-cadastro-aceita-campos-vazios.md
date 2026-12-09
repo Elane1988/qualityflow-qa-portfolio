@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Aberto |
+| Status | Aberto · **risco aceito pelo PO** (2026-12-09), correção adiada |
 | Severidade | **Média** |
 | Prioridade | **Baixa** (PO, 2026-12-02) |
 | Regra violada | RN-013 (o cliente escolhe o nome de usuário) e RN-014 (o cliente digita a senha) |
@@ -68,3 +68,10 @@ vazios, sem verificar se as opções de geração automática estão ativas.
 - Só acontece fora da validação do navegador (requisição direta ou DevTools). Por isso a
   severidade proposta é Média, e não Alta.
 - Reteste: TC-004 (camada HTTP).
+
+## Decisão do PO (2026-12-09)
+
+Risco aceito para a V1: o defeito continua aberto e a correção fica para uma próxima versão.
+O teste automatizado continua no grupo `defeito-aberto` (`mvnw test -Pdefeitos-abertos`) e
+serve de reteste quando houver correção. Reteste 01: segue reprovado, como esperado
+([evidência](../test-evidence/v1-reteste-01.md)).

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Aberto |
+| Status | Aberto · **risco aceito pelo PO** (2026-12-09), correção adiada |
 | Severidade | **Média** |
 | Prioridade | **Média** (PO, 2026-12-02) |
 | Regra violada | RN-012: a resposta da recuperação de senha não revela se a conta existe |
@@ -57,3 +57,10 @@ de exibir a mesma confirmação.
 - Mesma família do BUG-003 (RN-012), em outra tela. Mantidos separados porque são pontos
   de correção e de reteste diferentes.
 - Reteste: TC-023.
+
+## Decisão do PO (2026-12-09)
+
+Risco aceito para a V1: o defeito continua aberto e a correção fica para uma próxima versão.
+O teste automatizado continua no grupo `defeito-aberto` (`mvnw test -Pdefeitos-abertos`) e
+serve de reteste quando houver correção. Reteste 01: segue reprovado, como esperado
+([evidência](../test-evidence/v1-reteste-01.md)).

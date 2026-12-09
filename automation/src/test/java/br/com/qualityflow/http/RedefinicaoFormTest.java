@@ -43,8 +43,8 @@ class RedefinicaoFormTest {
 
     @Test
     @Tag("TC-021")
-    @Tag("defeito-aberto")
-    @DisplayName("TC-021 - Nova senha fraca na redefinição é recusada (RN-010) [BUG-001]")
+    @Tag("BUG-001")
+    @DisplayName("TC-021 - Nova senha fraca na redefinição é recusada (RN-010) [regressão do BUG-001]")
     void recusaNovaSenhaFraca() {
         String email = clienteDedicado("fraca.reset");
         LojaForm visitante = new LojaForm();
