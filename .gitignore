@@ -31,3 +31,4 @@ Thumbs.db
 .env
 *.env.local
 **/settings.local.json
+*.local.postman_environment.json

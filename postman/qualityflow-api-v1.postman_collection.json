@@ -1,0 +1,438 @@
+{
+  "info": {
+    "name": "QualityFlow - API de clientes (V1)",
+    "description": "Exploração da API REST do WooCommerce na loja local QualityFlow (Docker).\n\nAutenticação OAuth 1.0a (HMAC-SHA1), exigida pela API quando a loja roda em HTTP. A chave e o segredo vêm do ambiente do Postman, nunca deste arquivo.\n\nUse somente no ambiente local. Casos de teste em docs/test-cases/EP-01-conta-do-cliente.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "oauth1",
+    "oauth1": [
+      {
+        "key": "consumerKey",
+        "value": "{{consumerKey}}",
+        "type": "string"
+      },
+      {
+        "key": "consumerSecret",
+        "value": "{{consumerSecret}}",
+        "type": "string"
+      },
+      {
+        "key": "signatureMethod",
+        "value": "HMAC-SHA1",
+        "type": "string"
+      },
+      {
+        "key": "version",
+        "value": "1.0",
+        "type": "string"
+      },
+      {
+        "key": "addParamsToHeader",
+        "value": false,
+        "type": "boolean"
+      },
+      {
+        "key": "addEmptyParamsToSign",
+        "value": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// {novo}: sufixo único por execução, como na massa de testes (massa-de-testes-v1.md).",
+          "if (!pm.collectionVariables.get('novo')) {",
+          "    const agora = new Date().toISOString().replace(/\\D/g, '').slice(0, 14);",
+          "    pm.collectionVariables.set('novo', agora);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "novo",
+      "value": ""
+    },
+    {
+      "key": "clienteCriadoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Exploração",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wp-json/wc/v3/customers?role=all&per_page=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wp-json",
+                "wc",
+                "v3",
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "all"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Confirma que a autenticação OAuth funciona e mostra os clientes da massa."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Autenticação aceita (HTTP 200)', () => pm.response.to.have.status(200));",
+                  "pm.test('Resposta é uma lista de clientes', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar cliente por e-mail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wp-json/wc/v3/customers?email=cliente.existente@qualityflow.test&role=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wp-json",
+                "wc",
+                "v3",
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "cliente.existente@qualityflow.test"
+                },
+                {
+                  "key": "role",
+                  "value": "all"
+                }
+              ]
+            },
+            "description": "Massa M-01: cliente fixo criado pelo environment/test-data.sh."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Cliente M-01 existe', () => pm.expect(pm.response.json()).to.have.lengthOf(1));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TC-006 - E-mail já cadastrado (RN-009)",
+      "item": [
+        {
+          "name": "1. Criar cliente com e-mail existente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wp-json/wc/v3/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wp-json",
+                "wc",
+                "v3",
+                "customers"
+              ]
+            },
+            "description": "US-001-CA-04. Esperado: erro 4xx com código e mensagem; nenhuma conta nova.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente.existente@qualityflow.test\",\n  \"username\": \"outro.{{novo}}\",\n  \"password\": \"Qf#Teste-2026!forte\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Recusado com erro 4xx', () => {",
+                  "    pm.expect(pm.response.code).to.be.within(400, 499);",
+                  "});",
+                  "pm.test('Código registration-error-email-exists', () => {",
+                  "    pm.expect(pm.response.json().code).to.eql('registration-error-email-exists');",
+                  "});",
+                  "pm.test('Mensagem de erro presente', () => pm.expect(pm.response.json().message).to.not.be.empty);",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set('clienteCriadoId', pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Conferir que continua uma única conta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wp-json/wc/v3/customers?email=cliente.existente@qualityflow.test&role=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wp-json",
+                "wc",
+                "v3",
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "cliente.existente@qualityflow.test"
+                },
+                {
+                  "key": "role",
+                  "value": "all"
+                }
+              ]
+            },
+            "description": "Equivale à contagem SQL do TC-005."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Uma única conta com o e-mail', () => pm.expect(pm.response.json()).to.have.lengthOf(1));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TC-008 - Senha fraca (RN-010) [BUG-001]",
+      "item": [
+        {
+          "name": "1. Criar cliente com senha fraca",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wp-json/wc/v3/customers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wp-json",
+                "wc",
+                "v3",
+                "customers"
+              ]
+            },
+            "description": "US-001-CA-06. Esperado: erro 4xx. **Defeito aberto: BUG-001** (a API responde 201). Enquanto o defeito existir, este teste falha.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"api.fraca.{{novo}}@qualityflow.test\",\n  \"username\": \"api.fraca.{{novo}}\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Senha fraca recusada com erro 4xx [BUG-001]', () => {",
+                  "    pm.expect(pm.response.code).to.be.within(400, 499);",
+                  "});",
+                  "// Se o defeito ocorrer, guarda o id para a limpeza no fim da coleção.",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set('clienteCriadoId', pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Conferir que nenhuma conta foi criada",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wp-json/wc/v3/customers?email=api.fraca.{{novo}}@qualityflow.test&role=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wp-json",
+                "wc",
+                "v3",
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "api.fraca.{{novo}}@qualityflow.test"
+                },
+                {
+                  "key": "role",
+                  "value": "all"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Nenhuma conta com o e-mail [BUG-001]', () => pm.expect(pm.response.json()).to.have.lengthOf(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "99 - Limpeza",
+      "item": [
+        {
+          "name": "Excluir cliente criado indevidamente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/wp-json/wc/v3/customers/{{clienteCriadoId}}?force=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "wp-json",
+                "wc",
+                "v3",
+                "customers",
+                "{{clienteCriadoId}}"
+              ],
+              "query": [
+                {
+                  "key": "force",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Remove a conta criada por um defeito, para não sujar a massa. Pulada se nada foi criado."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('clienteCriadoId')) { pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cliente excluído', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('clienteCriadoId', '');",
+                  "pm.collectionVariables.set('novo', '');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
