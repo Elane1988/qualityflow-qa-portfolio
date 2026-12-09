@@ -16,6 +16,24 @@ WOOCOMMERCE_VERSION=11.3.1
 STOREFRONT_VERSION=4.6.2
 cd /var/www/html
 
+# Instala um tema ou plugin e confere se ficou instalado. Numa loja recém-criada, o
+# "wp ... install" às vezes termina com sucesso sem instalar nada (intermitente, visto no
+# CI); por isso o resultado é conferido e o comando é repetido até 3 vezes.
+# Uso: instalar theme|plugin <slug> [opções do wp ... install]
+instalar() {
+  tipo="$1"; slug="$2"; shift 2
+  for tentativa in 1 2 3; do
+    wp "$tipo" install "$slug" "$@" || true
+    if wp "$tipo" is-installed "$slug"; then
+      return 0
+    fi
+    echo "   $slug não ficou instalado (tentativa $tentativa); repetindo em 5 s"
+    sleep 5
+  done
+  echo "ERRO: não foi possível instalar $slug"
+  exit 1
+}
+
 echo ">> Aguardando os arquivos do WordPress e o banco de dados..."
 # Conexão testada via PHP: o cliente MariaDB da imagem do WP-CLI não autentica no MySQL 8.4
 db_ready() {
@@ -44,13 +62,15 @@ wp option update timezone_string "America/Sao_Paulo"
 echo ">> Links permanentes (necessários para a API REST em /wp-json)"
 wp rewrite structure '/%postname%/' --hard
 
-echo ">> WooCommerce"
-wp plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --activate
-wp language plugin install woocommerce pt_BR || true
-
 echo ">> Tema Storefront (tema oficial do WooCommerce)"
-wp theme install storefront --version="$STOREFRONT_VERSION" --activate
+instalar theme storefront --version="$STOREFRONT_VERSION" --activate
+wp theme activate storefront
 wp language theme install storefront pt_BR || true
+
+echo ">> WooCommerce"
+instalar plugin woocommerce --version="$WOOCOMMERCE_VERSION" --activate
+wp plugin activate woocommerce
+wp language plugin install woocommerce pt_BR || true
 
 echo ">> Dados da loja: Brasil, real (R\$)"
 wp option update woocommerce_default_country "BR:SP"
@@ -70,8 +90,11 @@ wp option update woocommerce_store_pages_only "no"
 echo ">> Produtos de exemplo oficiais do WooCommerce"
 PRODUCTS=$(wp post list --post_type=product --format=count)
 if [ "$PRODUCTS" -eq 0 ]; then
-  wp plugin install wordpress-importer --activate
-  wp import wp-content/plugins/woocommerce/sample-data/sample_products.xml --authors=create
+  instalar plugin wordpress-importer --activate
+  wp plugin activate wordpress-importer
+  # A importação gera as miniaturas das imagens e passa do limite padrão do PHP (128 MB)
+  # numa instalação do zero; por isso roda com limite maior só neste comando.
+  php -d memory_limit=512M "$(command -v wp)" import     wp-content/plugins/woocommerce/sample-data/sample_products.xml --authors=create
 else
   echo "   já existem $PRODUCTS produtos; importação ignorada"
 fi
@@ -88,10 +111,16 @@ PRIVACY_ID=$(wp option get wp_page_for_privacy_policy)
 wp post update "$PRIVACY_ID" --post_title="Política de privacidade" --post_status=publish
 wp option update woocommerce_registration_privacy_policy_text   "Seus dados pessoais serão usados para melhorar sua experiência neste site, gerenciar o acesso à sua conta e para outros fins descritos em nossa [privacy_policy]."
 # RN-016: títulos das páginas da loja em português (os endereços não mudam)
-wp post update "$(wp option get woocommerce_shop_page_id)" --post_title="Loja"
-wp post update "$(wp option get woocommerce_cart_page_id)" --post_title="Carrinho"
-wp post update "$(wp option get woocommerce_checkout_page_id)" --post_title="Finalizar compra"
-wp post update "$(wp option get woocommerce_myaccount_page_id)" --post_title="Minha conta"
+# Numa instalação do zero o WooCommerce grava na página da loja o modelo "archive-product",
+# de tema de blocos, que o Storefront não tem; sem informar um modelo válido, o WordPress
+# recusa a edição ("Modelo de página inválido"). "default" é sempre aceito.
+renomear_pagina() {
+  wp post update "$1" --post_title="$2" --page_template=default
+}
+renomear_pagina "$(wp option get woocommerce_shop_page_id)" "Loja"
+renomear_pagina "$(wp option get woocommerce_cart_page_id)" "Carrinho"
+renomear_pagina "$(wp option get woocommerce_checkout_page_id)" "Finalizar compra"
+renomear_pagina "$(wp option get woocommerce_myaccount_page_id)" "Minha conta"
 
 echo ">> Versões instaladas"
 echo "   WordPress:   $(wp core version)"
